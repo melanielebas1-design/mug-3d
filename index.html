@@ -4,16 +4,74 @@ fieldset{border:0;padding:0;margin:0;min-width:0}button:disabled{opacity:.55;cur
 .price-row,.quantity-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .price-row strong{font-size:24px;color:#176b70}.quantity-row{margin-top:10px}.quantity-row button{margin:0;width:38px;flex-shrink:0;font-size:19px;padding:5px}.quantity-row input{width:60px;text-align:center;padding:6px;border:1px solid #ccc;border-radius:6px}
 #total{font-weight:700;font-size:18px}#priceReason{color:#486866;margin:5px 0 0}#orderStatus{overflow-wrap:anywhere;line-height:1.4}#gallery{max-height:230px;overflow:auto}#cart{font-weight:700}#view canvas{max-width:100%}#gallery button:focus-visible{outline:2px solid #176b70}
-</style></head><body><main><aside><h2>Créez votre mug</h2>
+</style><style>
+/* Three working areas, rather than one long column of controls. */
+body{background:#f0efed}
+main{grid-template-columns:minmax(245px,300px) minmax(225px,265px) minmax(0,1fr);grid-template-areas:"shop edit view";align-items:start;gap:0;min-height:700px}
+#shopPanel{grid-area:shop;min-width:0;background:#fff;padding:22px 18px 24px;border-right:1px solid #e6e8e7;min-height:700px}
+#shopPanel h2{margin:0 0 16px;font-size:23px}
+#shopPanel .price-row strong{font-size:21px;text-align:right}
+#editPanel{grid-area:edit;min-width:0;padding:16px 8px 16px 12px;position:sticky;top:0;align-self:start;z-index:1}
+.edit-card{background:#fff;border:1px solid #dfe4e2;border-radius:12px;padding:13px 12px;box-shadow:0 3px 12px rgba(32,61,62,.055)}
+.edit-card h3{margin:0 0 10px;font-size:16px;line-height:1.35;color:#244746}
+.edit-card label{margin:8px 0 4px;font-size:12px;font-weight:600;line-height:1.3}
+.edit-card input[type=text],.edit-card select{min-width:0;padding:7px;font-size:13px;border:1px solid #c9d0ce;border-radius:6px;background:#fff;color:#222}
+.edit-card input[type=range]{width:100%;margin:2px 0 6px;accent-color:#176b70;touch-action:pan-y}
+.edit-card input[type=color]{height:28px;width:48px;padding:2px;background:#fff;border:1px solid #d6dcda;border-radius:5px}
+.edit-card .tools{gap:4px;flex-wrap:wrap}
+.edit-card .tools button{font-size:11px;line-height:1.25;padding:7px 5px;margin:6px 0 0;white-space:normal;min-width:0}
+.edit-card .tools #remove{background:#fff;color:#8f2d3b;border-color:#e4c4ca}
+.edit-card .tools #front{background:#edf6f5;color:#176b70;border-color:#cfe2df}
+.placement-tools{margin-top:10px;padding-top:3px;border-top:1px solid #e6e8e7}
+.range-label{display:flex;justify-content:space-between;align-items:baseline;gap:4px}
+.range-label output{font-size:12px;font-variant-numeric:tabular-nums;color:#176b70;font-weight:600}
+.edit-card #textTools{margin:7px 0;padding-top:4px;border-top:1px solid #e6e8e7}
+.edit-card #preview{display:block;width:100%;margin:4px 0 0;background:#fff;border-radius:5px}
+.edit-card #save{font-size:12px;line-height:1.3;padding:8px 6px;margin-top:8px}
+.edit-card small{font-size:11px;color:#66736f;line-height:1.35;margin-top:6px}
+#view{grid-area:view;min-width:0;min-height:380px;height:min(75vh,700px);background:#f0efed;position:sticky;top:0;align-self:start}
+#status{font-size:12px;line-height:1.4;max-width:calc(100% - 24px);z-index:1;background:rgba(240,239,237,.85);padding:3px 5px;border-radius:4px}
+@media(min-width:1050px){#editPanel{max-height:min(100vh,1160px);overflow-y:auto;scrollbar-width:thin}}
+@media(max-width:1049px) and (min-width:760px){
+ main{grid-template-columns:minmax(235px,290px) minmax(0,1fr);grid-template-areas:"shop view" "shop edit"}
+ #view{position:relative;min-height:350px;height:420px}
+ #editPanel{padding:10px 20px 20px;position:relative}
+ .edit-card{max-width:100%}
+}
+@media(max-width:759px){
+ main{grid-template-columns:minmax(0,1fr);grid-template-areas:"shop" "view" "edit";min-height:0}
+ #shopPanel{min-height:0;border-right:none;padding:17px}
+ #shopPanel h2{font-size:21px}
+ #shopPanel .price-box{margin:8px 0}
+ #view{height:320px;min-height:300px;position:sticky;top:0;z-index:2}
+ #editPanel{position:relative;padding:12px;z-index:1}
+ .edit-card{padding:16px}
+ .edit-card label,.edit-card .tools button{font-size:14px}
+ .edit-card input[type=text],.edit-card select{font-size:16px}
+ .edit-card input[type=range]{min-height:25px}
+ .edit-card .tools button{min-height:38px}
+}
+</style></head><body><main><aside id="shopPanel"><h2>Créez votre mug</h2>
 <div class="price-box" aria-live="polite">
   <div class="price-row"><span>Prix unitaire</span><strong id="unitPrice">À partir de 8,00 €</strong></div>
   <small id="priceReason">Motif du catalogue : 8 € · Photo personnelle ou texte : 11 €</small>
   <div class="quantity-row"><label for="quantity" style="margin:0">Quantité</label><div class="quantity-row" style="margin:0"><button type="button" id="minus" aria-label="Diminuer la quantité">−</button><input id="quantity" type="number" min="1" max="99" step="1" value="1" inputmode="numeric" aria-label="Quantité"><button type="button" id="plus" aria-label="Augmenter la quantité">+</button></div></div>
   <div class="price-row" style="margin-top:12px"><span>Total (hors livraison)</span><output id="total">—</output></div>
 </div>
-<fieldset id="editorFields"><label>Choisissez un motif de notre galerie</label><div id="gallery" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px"></div><small id="galleryStatus">La galerie Wix sera affichée après connexion.</small><label for="photo">Ou importez votre propre photo</label><input id="photo" type="file" accept="image/*"><div class="tools"><button id="addText">+ Texte</button></div><label>Élément à modifier</label><select id="layers"></select><div class="tools"><button id="remove">Supprimer</button><button id="front">Au premier plan</button></div><div id="textTools"><label>Texte</label><input id="txt" type="text" maxlength="120"><label>Police d’écriture</label><select id="font"></select><label>Couleur</label><input id="color" type="color"><div class="tools"><button id="bold">Gras</button><button id="italic">Italique</button><button id="underline">Souligné</button></div><label>Courbure du texte</label><input id="curve" type="range" min="-180" max="180" value="0"></div><label>Taille</label><input id="scale" type="range" min="5" max="150"><label>Position horizontale</label><input id="x" type="range" min="0" max="100"><label>Position verticale</label><input id="y" type="range" min="0" max="100"><label>Rotation</label><input id="angle" type="range" min="-180" max="180"><small>Déplacez aussi l’élément sélectionné directement sur le visuel à plat.</small><canvas id="preview" width="2480" height="1063"></canvas><button id="save" type="button">Télécharger ma création (PNG)</button><small>PNG 2480 × 1063 px, ratio 21 × 9 cm. Vérifiez les dimensions à l’impression.</small>
+<fieldset id="galleryFields"><label>Choisissez un motif de notre galerie</label><div id="categoryControls" hidden><label for="galleryCategory" style="margin-top:5px;font-size:13px;font-weight:600">Catégorie</label><select id="galleryCategory" aria-label="Catégorie de motifs" style="border:1px solid #b9cccb;border-radius:6px;margin-bottom:8px;background:#fff;color:#222"></select></div><div id="gallery" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px"></div><small id="galleryStatus">La galerie Wix sera affichée après connexion.</small><label for="photo">Ou importez votre propre photo</label><input id="photo" type="file" accept="image/*"><div class="tools"><button id="addText">+ Texte</button></div>
 </fieldset>
-<button id="cart" type="button" disabled>Ajouter au panier</button><small id="orderStatus" role="status">Connexion au panier Wix en attente.</small></aside><section id="view"><span id="status">Chargement du mug…</span></section></main><script type="module">
+<button id="cart" type="button" disabled>Ajouter au panier</button><small id="orderStatus" role="status">Connexion au panier Wix en attente.</small>
+</aside>
+<section id="editPanel" aria-label="Réglages de personnalisation">
+<div class="edit-card"><h3>Modifier votre création</h3>
+<fieldset id="editorFields"><label for="layers">Élément à modifier</label><select id="layers"></select><div class="tools"><button id="remove">Supprimer</button><button id="front">Au premier plan</button></div><div class="placement-tools">
+<div class="range-label"><label for="scale">Taille</label><output id="scaleValue" for="scale">—</output></div><input id="scale" type="range" min="5" max="150">
+<div class="range-label"><label for="x">Position horizontale</label><output id="xValue" for="x">—</output></div><input id="x" type="range" min="0" max="100">
+<div class="range-label"><label for="y">Position verticale</label><output id="yValue" for="y">—</output></div><input id="y" type="range" min="0" max="100">
+<div class="range-label"><label for="angle">Rotation</label><output id="angleValue" for="angle">—</output></div><input id="angle" type="range" min="-180" max="180">
+</div>
+<div id="textTools"><label for="txt">Texte</label><input id="txt" type="text" maxlength="120"><label for="font">Police d’écriture</label><select id="font"></select><label for="color">Couleur</label><input id="color" type="color"><div class="tools"><button id="bold">Gras</button><button id="italic">Italique</button><button id="underline">Souligné</button></div><label for="curve">Courbure du texte</label><input id="curve" type="range" min="-180" max="180" value="0"></div><small>Déplacez aussi l’élément sélectionné directement sur le visuel à plat.</small><label for="preview">Visuel à plat</label><canvas id="preview" width="2480" height="1063"></canvas><button id="save" type="button">Télécharger ma création (PNG)</button><small>PNG 2480 × 1063 px, ratio 21 × 9 cm. Vérifiez les dimensions à l’impression.</small>
+</fieldset></div></section><section id="view" aria-label="Aperçu du mug en 3D"><span id="status">Chargement du mug…</span></section></main><script type="module">
 import * as THREE from 'three';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 const $=id=>document.getElementById(id),view=$('view'),canvas=$('preview'),ctx=canvas.getContext('2d');const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.flipY=false;texture.wrapS=THREE.ClampToEdgeWrapping;texture.repeat.x=-1;texture.offset.x=1;texture.anisotropy=8;
 const fonts=["Roboto", "Open Sans", "Montserrat", "Poppins", "Lato", "Raleway", "Oswald", "Nunito", "Merriweather", "Playfair Display", "Lora", "Bebas Neue", "Pacifico", "Dancing Script", "Great Vibes", "Lobster", "Caveat", "Satisfy", "Sacramento", "Parisienne", "Allura", "Cookie", "Kaushan Script", "Amatic SC", "Permanent Marker", "Comfortaa", "Quicksand", "Abril Fatface", "Anton", "Cinzel"]; const layers=[];let selected=null,seq=0;const w=canvas.width,h=canvas.height;
@@ -21,6 +79,42 @@ const WIX_ORIGIN='https://melanielebas1.wixstudio.com';
 const money=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(n);
 let quantity=1, pendingImages=0, checkoutReady=false, modelReady=false, sending=false, requestId=null, capture3D=null, resultMessage='';
 const galleryItems=new Map();
+const galleryCategories=new Map();
+let categoryMode=false, currentCategory='', galleryRequest=0;
+function requestGallery(id){
+ if(!galleryCategories.has(id))return;
+ currentCategory=id;
+ const requestId=++galleryRequest;
+ galleryItems.clear();$('gallery').replaceChildren();
+ $('galleryStatus').textContent='Chargement des motifs…';
+ sendWix({type:'MUG_CATEGORY_SELECT',categoryId:id,requestId});
+}
+function setCategories(categories){
+ const previous=currentCategory;
+ categoryMode=true;
+ galleryCategories.clear();
+ $('categoryControls').hidden=false;
+ const select=$('galleryCategory');
+ select.replaceChildren();
+ for(const item of categories){
+  if(!item||typeof item.id!=='string'||!item.id||typeof item.label!=='string'||!item.label.trim()||galleryCategories.has(item.id))continue;
+  galleryCategories.set(item.id,item.label);
+  select.add(new Option(item.label,item.id));
+ }
+ select.disabled=galleryCategories.size===0;
+ if(!galleryCategories.size){
+  currentCategory='';galleryItems.clear();$('gallery').replaceChildren();
+  $('galleryStatus').textContent='Aucune catégorie de motifs disponible.';
+  return;
+ }
+ const next=galleryCategories.has(previous)?previous:galleryCategories.keys().next().value;
+ select.value=next;
+ requestGallery(next);
+}
+$('galleryCategory').onchange=()=>{
+ if(!sending)requestGallery($('galleryCategory').value);
+};
+
 function activeLayers(){return layers.filter(l=>l.kind==='image'||(l.kind==='text'&&l.txt.trim().length>0))}
 function calculatePrice(list){if(!list.length)return null;return list.some(l=>l.kind==='text'||l.source!=='catalogue')?11:8}
 function updatePrice(){
@@ -31,7 +125,7 @@ function updatePrice(){
  $('minus').disabled=sending||quantity<=1;$('plus').disabled=sending||quantity>=99;$('quantity').disabled=sending;
  const unverified=list.some(l=>l.kind==='image'&&l.source==='catalogue'&&!l.motifId);
  $('cart').disabled=!checkoutReady||!modelReady||!list.length||pendingImages>0||sending||unverified;
- $('editorFields').disabled=sending;
+ $('editorFields').disabled=sending;$('galleryFields').disabled=sending;
  if(resultMessage){$('orderStatus').textContent=resultMessage;return}
  $('orderStatus').textContent=sending?'Envoi sécurisé à Wix en cours…':!checkoutReady?'Le panier Wix sera disponible après sa connexion.':pendingImages?'Chargement des images…':!modelReady?'Le mug 3D doit être chargé.':!list.length?'Choisissez un motif, une photo ou un texte.':unverified?'Un motif ne possède pas encore de référence Wix.':'La même création sera imprimée sur chaque mug de cette quantité.';
 }
@@ -43,11 +137,16 @@ $('quantity').onchange=()=>setQuantity($('quantity').value);
 for(const f of fonts){const o=new Option(f,f);o.style.fontFamily=f;$('font').add(o)}
 function fontSpec(l){return `${l.italic?'italic ':''}${l.bold?'bold ':''}${l.scale*3.4}px "${l.font}"`}
 function draw(){ctx.fillStyle='white';ctx.fillRect(0,0,w,h);for(const l of layers){ctx.save();ctx.translate(w*l.x/100,h*l.y/100);ctx.rotate(l.angle*Math.PI/180);if(l.kind==='image'){const k=Math.min(w*l.scale/100/l.img.width,h*l.scale/100/l.img.height);ctx.drawImage(l.img,-l.img.width*k/2,-l.img.height*k/2,l.img.width*k,l.img.height*k)}else{ctx.font=fontSpec(l);ctx.fillStyle=l.color;ctx.textAlign='center';ctx.textBaseline='middle';const chars=Array.from(l.txt);const width=ctx.measureText(l.txt).width;if(l.curve&&chars.length>1){let pos=-width/2;const bend=l.curve*Math.PI/180;const r=Math.max(width,1)/bend;for(const c of chars){const cw=ctx.measureText(c).width;const t=(pos+cw/2)/r;ctx.save();ctx.translate(r*Math.sin(t),r*(1-Math.cos(t)));ctx.rotate(t);ctx.fillText(c,0,0);if(l.underline)ctx.fillRect(-cw/2,l.scale*.9,cw,Math.max(2,l.scale*.09));ctx.restore();pos+=cw}}else{ctx.fillText(l.txt,0,0);if(l.underline)ctx.fillRect(-width/2,l.scale*.9,width,Math.max(2,l.scale*.09))}}ctx.restore()}texture.needsUpdate=true;updatePrice()}
-function sync(){ $('layers').replaceChildren();for(const l of layers)$('layers').add(new Option(l.kind==='image'?'Photo '+l.id:l.txt||'Texte '+l.id,l.id));if(selected)$('layers').value=selected.id;for(const id of ['scale','x','y','angle','remove','front'])$(id).disabled=!selected;$('textTools').hidden=!selected||selected.kind!=='text';if(!selected)return;for(const id of ['scale','x','y','angle'])$(id).value=selected[id];if(selected.kind==='text'){for(const id of ['txt','font','color','curve'])$(id).value=selected[id];for(const id of ['bold','italic','underline'])$(id).style.background=selected[id]?'#a23b65':'#176b70'}}
+function updatePlacementValues(){
+ for(const id of ['scale','x','y','angle']){
+  $(id+'Value').textContent=selected?String(Math.round(selected[id]))+(id==='angle'?'°':'%'):'—';
+ }
+}
+function sync(){updatePlacementValues(); $('layers').replaceChildren();for(const l of layers)$('layers').add(new Option(l.kind==='image'?'Photo '+l.id:l.txt||'Texte '+l.id,l.id));if(selected)$('layers').value=selected.id;for(const id of ['scale','x','y','angle','remove','front'])$(id).disabled=!selected;$('textTools').hidden=!selected||selected.kind!=='text';if(!selected)return;for(const id of ['scale','x','y','angle'])$(id).value=selected[id];if(selected.kind==='text'){for(const id of ['txt','font','color','curve'])$(id).value=selected[id];for(const id of ['bold','italic','underline'])$(id).style.background=selected[id]?'#a23b65':'#176b70'}}
 function add(l){resultMessage='';selected={id:++seq,x:50,y:50,angle:0,scale:45,...l};layers.push(selected);sync();draw()}
 function addText(txt='Votre texte'){add({kind:'text',txt,font:'Roboto',color:'#222222',curve:0,bold:false,italic:false,underline:false,scale:35});$('txt').focus();$('txt').select()}
 $('addText').onclick=()=>addText();$('layers').onchange=()=>{selected=layers.find(l=>l.id==$('layers').value);sync()};$('remove').onclick=()=>{if(!selected)return;resultMessage='';layers.splice(layers.indexOf(selected),1);selected=layers.at(-1)||null;sync();draw()};$('front').onclick=()=>{if(!selected)return;layers.splice(layers.indexOf(selected),1);layers.push(selected);sync();draw()};
-for(const id of ['scale','x','y','angle','curve','txt','font','color'])$(id).oninput=()=>{if(!selected)return;resultMessage='';selected[id]=['txt','font','color'].includes(id)?$(id).value:+$(id).value;if(id==='txt')$('layers').selectedOptions[0].textContent=selected.txt||'Texte';if(id==='font')document.fonts.load(fontSpec(selected),selected.txt||'A').then(draw).catch(()=>{});draw()};for(const id of ['bold','italic','underline'])$(id).onclick=()=>{if(selected){selected[id]=!selected[id];sync();draw()}};document.fonts.ready.then(draw);document.fonts.addEventListener('loadingdone',draw);
+for(const id of ['scale','x','y','angle','curve','txt','font','color'])$(id).oninput=()=>{if(!selected)return;resultMessage='';selected[id]=['txt','font','color'].includes(id)?$(id).value:+$(id).value;if(id==='txt')$('layers').selectedOptions[0].textContent=selected.txt||'Texte';if(id==='font')document.fonts.load(fontSpec(selected),selected.txt||'A').then(draw).catch(()=>{});updatePlacementValues();draw()};for(const id of ['bold','italic','underline'])$(id).onclick=()=>{if(selected){selected[id]=!selected[id];sync();draw()}};document.fonts.ready.then(draw);document.fonts.addEventListener('loadingdone',draw);
 let drag=null;canvas.onpointerdown=e=>{if(!selected||sending)return;drag={px:e.clientX,py:e.clientY,x:selected.x,y:selected.y};canvas.setPointerCapture(e.pointerId)};canvas.onpointermove=e=>{if(!drag||!selected||sending)return;const b=canvas.getBoundingClientRect();selected.x=Math.max(0,Math.min(100,drag.x+(e.clientX-drag.px)*100/b.width));selected.y=Math.max(0,Math.min(100,drag.y+(e.clientY-drag.py)*100/b.height));sync();draw()};canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
 $('photo').multiple=true;
 $('photo').onchange=()=>{
@@ -84,7 +183,17 @@ function sendWix(message){if(window.parent!==window)window.parent.postMessage(me
 window.addEventListener('message',e=>{
  if(e.source!==window.parent||e.origin!==WIX_ORIGIN||!e.data||typeof e.data!=='object')return;
  const d=e.data;
- if(d.type==='MUG_GALLERY'&&Array.isArray(d.images))setGallery(d.images);
+ if(d.type==='MUG_CATEGORIES'&&Array.isArray(d.categories))setCategories(d.categories);
+ if(d.type==='MUG_CATEGORIES_ERROR'){
+  $('galleryStatus').textContent='Impossible de charger les catégories. Actualisez la page pour réessayer.';
+ }
+ if(d.type==='MUG_GALLERY'&&Array.isArray(d.images)){
+  if(!categoryMode||(d.categoryId===currentCategory&&d.requestId===galleryRequest))setGallery(d.images);
+ }
+ if(d.type==='MUG_GALLERY_ERROR'&&categoryMode&&d.categoryId===currentCategory&&d.requestId===galleryRequest){
+  $('gallery').replaceChildren();galleryItems.clear();
+  $('galleryStatus').textContent='Impossible de charger les motifs de cette catégorie. Choisissez une autre catégorie ou actualisez la page.';
+ }
  if(d.type==='MUG_SELECT_IMAGE'){
   const item=galleryItems.get(d.id)||[...galleryItems.values()].find(x=>x.url===d.url);
   if(item)chooseMotif(item);
@@ -117,6 +226,6 @@ $('cart').onclick=async()=>{
   setTimeout(()=>{if(sending&&requestId===sentId){resultMessage='Wix n’a pas encore confirmé. Ne recommandez pas avant de vérifier le panier.';updatePrice()}},45000);
  }catch(e){sending=false;requestId=null;resultMessage='Impossible de préparer la création. Réessayez.';updatePrice()}
 };
-sync();draw();sendWix({type:'MUG_READY',version:4});
+sync();draw();sendWix({type:'MUG_READY',version:5});
 try{const scene=new THREE.Scene();scene.background=new THREE.Color(0xf0efed);const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.toneMapping=THREE.ACESFilmicToneMapping;view.appendChild(renderer.domElement);const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;const camera=new THREE.PerspectiveCamera(36,1,.01,100);camera.position.set(2.6,1.5,3.8);const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.enablePan=false;controls.minDistance=1.6;controls.maxDistance=8;new GLTFLoader().load('./mug_personnalisable.glb',g=>{const model=g.scene;const bounds=new THREE.Box3().setFromObject(model);const size=bounds.getSize(new THREE.Vector3());const center=bounds.getCenter(new THREE.Vector3());model.position.sub(center);const group=new THREE.Group();group.add(model);group.scale.setScalar(2/Math.max(size.x,size.y,size.z));scene.add(group);let found=false;model.traverse(o=>{if(o.isMesh){if(!o.geometry.attributes.normal)o.geometry.computeVertexNormals();if(o.name==='Zone_personnalisable'||o.material.name==='Zone_personnalisable'){o.material=o.material.clone();o.material.map=texture;o.material.color.set(0xffffff);o.material.needsUpdate=true;found=true}}});modelReady=found;capture3D=()=>{renderer.render(scene,camera);return toPNG(renderer.domElement)};updatePrice();$('status').textContent=found?'Faites glisser pour tourner • molette ou pincement pour zoomer':'Zone de personnalisation introuvable';},undefined,()=>{$('status').textContent='Impossible de charger le fichier GLB. Vérifiez son nom et son emplacement.'});new ResizeObserver(()=>{const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}).observe(view);renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera)})}catch(e){$('status').textContent='Affichage 3D indisponible sur ce navigateur.'}
 </script><script>function reportHeight(){window.parent.postMessage({type:"MUG_HEIGHT",height:Math.ceil(document.querySelector("main").getBoundingClientRect().height)},"https://melanielebas1.wixstudio.com")}new ResizeObserver(reportHeight).observe(document.querySelector("main"));window.addEventListener("load",reportHeight);</script></body></html>
